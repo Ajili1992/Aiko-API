@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aiko Store — Orders</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose-gold: #b76e79;
+      --rose-light: #e8b4b8;
+      --rose-pale: #f9e8e8;
+      --cream: #fdf6f0;
+      --white: #ffffff;
+      --text-dark: #2c1810;
+      --text-mid: #7a5c58;
+      --text-light: #b89e9b;
+      --gold: #c9a96e;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--text-dark);
+      padding: 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    header a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    header a:hover {
+      color: var(--rose-light);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .section-line {
+      width: 60px;
+      height: 1px;
+      background: var(--rose-gold);
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(183,110,121,0.08);
+    }
+
+    thead {
+      background: var(--text-dark);
+    }
+
+    th {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    td {
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--rose-pale);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--rose-pale);
+    }
+
+    td:first-child {
+      color: var(--text-light);
+      font-size: 0.75rem;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .ip {
+      color: var(--rose-gold);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .time {
+      color: var(--text-light);
+      font-size: 0.75rem;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-light);
+    }
+
+    .empty p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      margin-top: 4rem;
+    }
+
+    footer span {
+      color: var(--rose-light);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="/" class="logo">Aiko</a>
+    <a href="/">← Back to Shop</a>
+  </header>
+
+  <div class="container">
+
+    <div class="section-header">
+      <div class="section-tag">History</div>
+      <h1>Order History</h1>
+      <div class="section-line"></div>
+    </div>
+
+    {% if orders %}
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th>Customer IP</th>
+          <th>Date & Time</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.id }}</td>
+          <td class="product-name">{{ order.product.name }}</td>
+          <td class="ip">{{ order.user_ip }}</td>
+          <td class="time">
+            {{ order.created_at.strftime('%Y-%m-%d %H:%M:%S') }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% else %}
+
+    <div class="empty">
+      <p>No orders yet</p>
+
+      <a href="/"
+         style="
+           color: var(--rose-gold);
+           font-size: 0.8rem;
+           letter-spacing: 0.15em;
+           text-transform: uppercase;
+         ">
+        Start Shopping
+      </a>
+    </div>
+
+    {% endif %}
+
+  </div>
+
+  <footer>
+    <p>
+      © 2026 <span>Aiko Store</span>
+      — Premium Beauty & Skincare
+    </p>
+  </footer>
+
+</body>
+</html>

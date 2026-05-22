@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aiko Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose-gold: #b76e79;
+      --rose-light: #e8b4b8;
+      --rose-pale: #f9e8e8;
+      --cream: #fdf6f0;
+      --white: #ffffff;
+      --text-dark: #2c1810;
+      --text-mid: #7a5c58;
+      --text-light: #b89e9b;
+      --gold: #c9a96e;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.75);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+    }
+
+    .hero-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: var(--rose-gold);
+      color: white;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: 40px;
+      transition: all 0.3s;
+    }
+
+    .hero-btn:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* IP BADGE */
+    .ip-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--rose-pale);
+      padding: 0.6rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    .ip-bar span {
+      color: var(--rose-gold);
+      font-weight: 500;
+    }
+
+    /* NAV */
+    nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-left: 2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--rose-light); }
+
+    /* PRODUCTS SECTION */
+    .products-section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 1px;
+      background: var(--rose-gold);
+      margin: 1rem auto 0;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(183,110,121,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(183,110,121,0.15);
+    }
+
+    .card-img {
+      height: 200px;
+      background: linear-gradient(135deg, var(--rose-pale), var(--rose-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--rose-gold);
+    }
+
+    .stock {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    .buy-btn {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: var(--rose-gold);
+      color: white;
+      border: none;
+      border-radius: 40px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .buy-btn:hover { background: var(--gold); }
+    .buy-btn:disabled { background: var(--text-light); cursor: not-allowed; }
+
+    .msg {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--rose-gold);
+      text-align: center;
+      min-height: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer span { color: var(--rose-light); }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <nav>
+      <a href="/" class="nav-logo">Aiko</a>
+      <div class="nav-links">
+        <a href="/">Shop</a>
+        <a href="/orders">Orders</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-tag">Luxury Beauty & Skincare</div>
+      <h1>Aiko Store</h1>
+      <p>Premium beauty products, curated for you</p>
+      <a href="#products" class="hero-btn">Shop Now</a>
+    </div>
+  </div>
+
+  <!-- IP BAR -->
+  <div class="ip-bar">
+    🌐 Your IP: <span>{{ client_ip }}</span>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <div class="section-tag">Our Collection</div>
+      <h2>Featured Products</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid">
+      {% for product in products %}
+      <div class="card">
+        <div class="card-img">🧴</div>
+        <div class="card-body">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="card-footer">
+            <div class="price">${{ product.price }}</div>
+            <div class="stock">{{ product.stock }} in stock</div>
+          </div>
+          <button class="buy-btn" onclick="order({{ product.id }}, this)">Add to Cart</button>
+          <div class="msg" id="msg-{{ product.id }}"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>Aiko Store</span> — Premium Beauty & Skincare</p>
+  </footer>
+
+  <script>
+    async function order(id, btn) {
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+      const res = await fetch(`/order/${id}`, { method: 'POST' });
+      const data = await res.json();
+      document.getElementById(`msg-${id}`).textContent = '✓ ' + data.message;
+      btn.textContent = 'Added!';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Add to Cart';
+      }, 2000);
+    }
+
+    document.querySelector('.hero-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>

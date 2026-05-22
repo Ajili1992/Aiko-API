@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: aiko-store
+    expose:
+      - "5000"
+    networks:
+      - aiko-net
+
+  nginx3:
+    image: nginx:alpine
+    container_name: nginx3
+    volumes:
+      - ../nginx/nginx3.conf:/etc/nginx/nginx.conf
+    expose:
+      - "80"
+    depends_on:
+      - app
+    networks:
+      - aiko-net
+
+  nginx2:
+    image: nginx:alpine
+    container_name: nginx2
+    volumes:
+      - ../nginx/nginx2.conf:/etc/nginx/nginx.conf
+    expose:
+      - "80"
+    depends_on:
+      - nginx3
+    networks:
+      - aiko-net
+
+  nginx1:
+    image: nginx:alpine
+    container_name: nginx1
+    ports:
+      - "80:80"
+    volumes:
+      - ../nginx/nginx1.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - nginx2
+    networks:
+      - aiko-net
+
+networks:
+  aiko-net:
+    driver: bridge
